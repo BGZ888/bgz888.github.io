@@ -1,11 +1,45 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Binggu — Financial Technology Recruitment</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f7f4eb;color:#193c35;font:16px/1.55 system-ui,sans-serif;max-width:1180px;padding:0 5%}a{color:inherit;text-decoration:none}nav,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:18px}nav,footer{padding:24px 0;border-bottom:1px solid #bcc5b9}strong{font:bold 29px Georgia;margin-right:auto}i{color:#b65a37}header{display:grid;grid-template-columns: 1.1fr 1fr;align-items:center;gap:5%;padding:60px 0}svg{width:100%}h1,h2,h3{font:normal clamp(40px,5vw,74px)/1.06 Georgia;letter-spacing:-.04em;margin:20px 0}h2{font-size:36px}h3{font-size:24px}small,footer{font:12px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase}section{border-top:1px solid #96a79d;padding:32px 0}article{padding-right:18px}p{max-width:680px;color:#456159}button,.go{display:inline-block;background:#193c35;color:white;padding:12px 18px;border:0;border-radius:4px;cursor:pointer;margin-top:12px}button:hover,.go:hover{background:#954628}summary{cursor:pointer;padding:18px 0;font-weight:500}summary:after{content:'+';font-size:22px}details[open] summary:after{content:'−'}details{border-bottom:1px solid #bcc5b9;padding-bottom:6px}details p{white-space:pre-line}main{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}footer{border-top:1px solid #bcc5b9} @media(max-width:720px){header,main{display:block}svg{margin-top:32px}nav{font-size:13px;gap:12px}header{padding:30px 0}h1{font-size:48px}strong{font-size:24px}}
+
+.li{font-weight:600;border-bottom:1px solid currentColor;white-space:nowrap}
+.li:hover{color:#a54823}header .li{margin-left:18px}
+#scene{position:relative;display:block;width:100%;padding:0;margin:0;overflow:hidden;background:#193c35;text-align:left;touch-action:manipulation}
+#scene svg{display:block;margin:0}
+#scene:focus-visible{outline:3px solid #bb6845;outline-offset:5px}
+#scene span{position:absolute;bottom:4%;right:4%;color:white;font:12px system-ui;border-bottom:1px dotted #fff9}
+#scene:hover span{border-bottom-style:solid}
+#scene *{transition:fill .8s,opacity .8s,filter .8s}
+#sky{fill:#e8e2d2}#orb{fill:#ce734d;transition:transform 1s,fill 1s,opacity .8s}
+#rain,#snow,#stars,#lights,#cloud{opacity:0}
+[data-mode="1"] #sky{fill:#98b1bd}
+[data-mode="1"] #orb{opacity:.26;fill:white;transform:translate(-15px,-20px)}
+[data-mode="1"] #cloud{opacity:.65}
+[data-mode="1"] #rain,[data-mode="2"] #snow,[data-mode="3"] #stars{opacity:1}
+[data-mode="2"] #sky{fill:#485872}
+[data-mode="3"] #sky{fill:#132c45}
+[data-mode="2"] #orb,[data-mode="3"] #orb{fill:#ffeed2;transform:translate(152px,10px) scale(.38)}
+[data-mode="2"] #orb{opacity:.62}
+#scene:not([data-mode="0"]) #blocks{filter:brightness(.57) hue-rotate(32deg)}
+#scene:not([data-mode="0"]) #lights{opacity:.85}
+#scene:not([data-mode="0"]) #river{fill:#142f3d}
+#water{animation:ripple 4s ease-in-out infinite alternate}
+#cloud{animation:drift 15s ease-in-out infinite alternate}
+#rain path,#snow circle{animation:fall linear infinite}
+#snow circle{animation-name:flake}
+#stars circle{animation:pulse 2s infinite alternate}
+@keyframes ripple{to{transform:translateX(7px);opacity:.5}}
+@keyframes drift{to{transform:translateX(50px)}}
+@keyframes fall{to{transform:translate(-42px,390px)}}
+@keyframes flake{50%{transform:translate(18px,190px)}100%{transform:translate(-8px,390px)}}
+@keyframes pulse{to{opacity:.22}}
+@media(prefers-reduced-motion:reduce){#scene *{animation:none!important;transition:none!important}}
+@media(max-width:720px){#scene{margin-top:28px}footer{flex-wrap:wrap;gap:10px}header .li{margin-left:10px}}
 </style>
 <nav><strong>Binggu<i>.</i></strong><a href="#focus">Focus</a><a href="#skills">AI Skills</a><a href="#lab">Example</a></nav>
-<header><div><small>Shanghai &nbsp; / &nbsp; Hong Kong</small><h1>Recruiting for<br><i>financial<br>technology.</i></h1><p>I'm Bing. I work with engineers and hiring teams across Shanghai and Hong Kong, with a focus on trading systems, infrastructure and security.</p><a class="go" href="#skills">Try the prompts ↓</a></div>
-<svg viewBox="0 0 440 430" role="img" aria-label="An illustration of the Shanghai skyline across the river"><rect width="440" height="430" fill="#e8e2d2"/><circle cx="290" cy="144" r="81" fill="#ce734d"/>
-<g id="city"></g><path fill="#21483f" d="M100 325L121 77L142 325H134L121 236L108 325M119 96V40H123V96M210 325L230 99L266 90L286 325Z" fill-rule="evenodd"/><path fill="#ede7d9" d="M234 109L260 102 262 130H232Z"/><g fill="#21483f"><circle cx="121" cy="218" r="28"/><circle cx="121" cy="125" r="14"/><path d="M294 325Q324 146 313 51Q342 31 355 57Q384 198 358 325Z"/></g><path d="M314 52Q370 181 316 325M355 57Q305 210 354 325" stroke="#b7b89d" stroke-width="2" fill="none"/><path d="M0 324H440V430H0Z" fill="#193c35"/><g id="water"></g><text x="21" y="407" fill="#f7f4eb" font-family="monospace" letter-spacing="3">SHANGHAI / 31° N</text></svg></header>
+<header><div><small>Shanghai &nbsp; / &nbsp; Hong Kong</small><h1>Recruiting for<br><i>financial<br>technology.</i></h1><p>I'm Bing. I work with engineers and hiring teams across Shanghai and Hong Kong, with a focus on trading systems, infrastructure and security.</p><a class="go" href="#skills">Try the prompts ↓</a><a class="li" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/bingzhao-g-b6253b101/">LinkedIn ↗</a></div>
+<button id="scene" type="button" data-mode="0" aria-label="Change Shanghai weather. Sunset"><svg viewBox="0 0 440 430" role="img" aria-label="An illustration of the Shanghai skyline across the river"><rect width="440" height="430" id="sky"/><g id="stars"></g><circle id="orb" cx="290" cy="144" r="81" fill="#ce734d"/>
+<g id="cloud" fill="#e3e9e6"><path d="M-70 86Q-24 59 10 71Q38 27 76 70Q108 66 146 86Z M196 134Q210 116 250 119Q283 82 329 119Q358 114 414 134Z"/></g><g id="blocks"><g id="city"></g><path fill="#21483f" d="M100 325L121 77L142 325H134L121 236L108 325M119 96V40H123V96M210 325L230 99L266 90L286 325Z" fill-rule="evenodd"/><path fill="#ede7d9" d="M234 109L260 102 262 130H232Z"/><g fill="#21483f"><circle cx="121" cy="218" r="28"/><circle cx="121" cy="125" r="14"/><path d="M294 325Q324 146 313 51Q342 31 355 57Q384 198 358 325Z"/></g><path d="M314 52Q370 181 316 325M355 57Q305 210 354 325" stroke="#b7b89d" stroke-width="2" fill="none"/></g><g id="lights"></g><path id="river" d="M0 324H440V430H0Z" fill="#193c35"/><g id="water"></g><g id="rain"></g><g id="snow"></g><text x="21" y="407" fill="#f7f4eb" font-family="monospace" letter-spacing="3">SHANGHAI</text></svg><span aria-live="polite">Sunset · Change weather ↻</span></button></header>
 <section id="focus"><small>01 / Recruiting focus</small><h2>Engineering disciplines</h2><main>
 <article><h3>Infrastructure</h3><p>Linux, SRE, networks and databases supporting trading and research teams.</p></article>
 <article><h3>Trading systems</h3><p>C++ execution, market data, Python research platforms and quantitative development.</p></article>
@@ -18,8 +52,29 @@ Write one question about hands-on troubleshooting and one about communication du
 Explain what the numbers show and what remains uncertain. Ask three questions about comparable workloads, measurement points and percentiles. Finish with a question that distinguishes individual work from team results.</p></details>
 <details><summary>03 &nbsp; Explain a technical term in plain English</summary><p>Explain the difference between availability and latency to a first-time interviewer. Use a fictional online store as the example. Show how the store can be available but slow. End with one question that checks understanding without relying on jargon.</p></details></section>
 <section id="lab"><small>03 / Interview practice</small><h2>What does “twice as fast” mean?</h2><p>In the second exercise, the reported time fell from 80 to 40 milliseconds. I’d start by asking what the timer measured. If the first test counted a network round trip and the second measured only server processing, the two numbers tell us very little about what a user experienced.</p><a href="#skills">Back to the exercises ↑</a></section>
-<footer><a href="https://github.com/BGZ888">Binggu · GitHub ↗</a><a href="#">Back to top ↑</a></footer>
+<footer><a href="https://github.com/BGZ888">Binggu · GitHub ↗</a><a class="li" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/bingzhao-g-b6253b101/">LinkedIn ↗</a><a href="#">Back to top ↑</a></footer>
 <script>
+const get=id=>document.getElementById(id),scene=get('scene'),city=get('city'),water=get('water');
+const modes=['Sunset','Rain','Snow','Clear night'];
+scene.onclick=()=>{
+ const n=(Number(scene.dataset.mode)+1)%4;
+ scene.dataset.mode=n;
+ scene.querySelector('span').textContent=modes[n]+' · Change weather ↻';
+ scene.setAttribute('aria-label','Change Shanghai weather. '+modes[n]);
+};
+const add=(id,html)=>get(id).insertAdjacentHTML('beforeend',html);
+for(let j=0;j<105;j++){
+ const x=Math.random()*455,y=Math.random()*350+5;
+ const timing=t=>' style="animation-duration:'+t+'s;animation-delay:-'+Math.random()*t+'s"';
+ add('rain','<path stroke="#e7f6ff" opacity=".57" d="M'+x+' '+(matchMedia("(prefers-reduced-motion: reduce)").matches?y:-20)+'l-1 10"'+timing(.6+Math.random()*.5)+'/>');
+ add('snow','<circle fill="white" opacity=".8" cx="'+x+'" cy="'+(matchMedia("(prefers-reduced-motion: reduce)").matches?y:-20)+'" r="'+(.8+Math.random()*1.6)+'"'+timing(5+Math.random()*6) +'/>');
+ add('stars','<circle fill="#ffe8b8" cx="'+x+'" cy="'+y*.66+'" r="'+(.4+Math.random())+'"'+timing(1+Math.random()*3) +'/>');
+ if(j<22)for(let k=0;k<12;k++){
+ let top=176+j*43%111,yy=top+10+k*10;
+ if(yy<321&&Math.random()>.38)add('lights','<rect x="'+(j*20+4+(k%2)*8)+'" y="'+yy+'" width="4" height="2" fill="#ffd394"/>')
+ }
+}
+
 for(let i=0;i<23;i++){let y=176+(i*43)%111;city.insertAdjacentHTML('beforeend','<rect x="'+i*20+'" y="'+y+'" width="21" height="'+(325-y)+'" fill="'+['#9fae98','#80978a','#678479'][i%3]+'"/>')}
 for(let i=0;i<90;i++)water.insertAdjacentHTML('beforeend','<rect x="'+(i*79%440)+'" y="'+(330+i*23%48)+'" width="'+(10+i%35)+'" height="1" fill="#c1c2a6" opacity=".55"/>')
 document.querySelectorAll('details').forEach(d=>{let b=document.createElement('button');b.textContent='Copy prompt';d.append(b);b.onclick=async()=>{let p=d.querySelector('p');try{await navigator.clipboard.writeText(p.innerText);b.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected · Ctrl/Cmd + C'}}})
