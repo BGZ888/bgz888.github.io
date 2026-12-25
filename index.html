@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Binggu — Financial Technology Recruitment</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Binggu — Financial Technology Recruitment</title><meta name="description" content="Binggu · Financial technology recruitment in Shanghai and Hong Kong. Explore infrastructure, trading systems, security and practical AI prompts."><meta property="og:title" content="Binggu | Financial Technology Recruitment"><meta property="og:description" content="Shanghai &amp; Hong Kong · Infrastructure, trading systems, security and practical AI tools for recruiting."><meta property="og:url" content="https://bgz888.github.io/"><meta property="og:type" content="website">
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f7f4eb;color:#193c35;font:16px/1.55 system-ui,sans-serif;max-width:1180px;padding:0 5%}a{color:inherit;text-decoration:none}nav,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:18px}nav,footer{padding:24px 0;border-bottom:1px solid #bcc5b9}strong{font:bold 29px Georgia;margin-right:auto}i{color:#b65a37}header{display:grid;grid-template-columns: 1.1fr 1fr;align-items:center;gap:5%;padding:60px 0}svg{width:100%}h1,h2,h3{font:normal clamp(40px,5vw,74px)/1.06 Georgia;letter-spacing:-.04em;margin:20px 0}h2{font-size:36px}h3{font-size:24px}small,footer{font:12px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase}section{border-top:1px solid #96a79d;padding:32px 0}article{padding-right:18px}p{max-width:680px;color:#456159}button,.go{display:inline-block;background:#193c35;color:white;padding:12px 18px;border:0;border-radius:4px;cursor:pointer;margin-top:12px}button:hover,.go:hover{background:#954628}summary{cursor:pointer;padding:18px 0;font-weight:500}summary:after{content:'+';font-size:22px}details[open] summary:after{content:'−'}details{border-bottom:1px solid #bcc5b9;padding-bottom:6px}details p{white-space:pre-line}main{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}footer{border-top:1px solid #bcc5b9} @media(max-width:720px){header,main{display:block}svg{margin-top:32px}nav{font-size:13px;gap:12px}header{padding:30px 0}h1{font-size:48px}strong{font-size:24px}}
 
@@ -35,11 +35,36 @@
 @keyframes pulse{to{opacity:.22}}
 @media(prefers-reduced-motion:reduce){#scene *{animation:none!important;transition:none!important}}
 @media(max-width:720px){#scene{margin-top:28px}footer{flex-wrap:wrap;gap:10px}header .li{margin-left:10px}}
+
+#scene #hk,#scene #junk{opacity:0}
+#scene[data-town="hk"] #hk,#scene[data-town="hk"] #junk{opacity:1}
+#scene[data-town="hk"] #sh{opacity:0}
+.switch{display:flex;justify-content:center;gap:4px;margin-top:10px}
+.switch button{margin:0;padding:10px 18px;border-radius:30px;color:#25443c;background:transparent;font:500 14px system-ui}
+.switch button:hover{background:#e7e5d9}
+.switch button[aria-pressed=true]{color:#fff;background:#21483f}
+#junk path{animation:none}
+@media(prefers-reduced-motion:no-preference){#junk{animation:sail 16s ease-in-out infinite alternate}@keyframes sail{to{transform:translate(66px,-3px)}}}
 </style>
 <nav><strong>Binggu<i>.</i></strong><a href="#focus">Focus</a><a href="#skills">AI Skills</a><a href="#lab">Example</a></nav>
 <header><div><small>Shanghai &nbsp; / &nbsp; Hong Kong</small><h1>Recruiting for<br><i>financial<br>technology.</i></h1><p>I'm Bing. I work with engineers and hiring teams across Shanghai and Hong Kong, with a focus on trading systems, infrastructure and security.</p><a class="go" href="#skills">Try the prompts ↓</a><a class="li" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/bingzhao-g-b6253b101/">LinkedIn ↗</a></div>
-<button id="scene" type="button" data-mode="0" aria-label="Change Shanghai weather. Sunset"><svg viewBox="0 0 440 430" role="img" aria-label="An illustration of the Shanghai skyline across the river"><rect width="440" height="430" id="sky"/><g id="stars"></g><circle id="orb" cx="290" cy="144" r="81" fill="#ce734d"/>
-<g id="cloud" fill="#e3e9e6"><path d="M-70 86Q-24 59 10 71Q38 27 76 70Q108 66 146 86Z M196 134Q210 116 250 119Q283 82 329 119Q358 114 414 134Z"/></g><g id="blocks"><g id="city"></g><path fill="#21483f" d="M100 325L121 77L142 325H134L121 236L108 325M119 96V40H123V96M210 325L230 99L266 90L286 325Z" fill-rule="evenodd"/><path fill="#ede7d9" d="M234 109L260 102 262 130H232Z"/><g fill="#21483f"><circle cx="121" cy="218" r="28"/><circle cx="121" cy="125" r="14"/><path d="M294 325Q324 146 313 51Q342 31 355 57Q384 198 358 325Z"/></g><path d="M314 52Q370 181 316 325M355 57Q305 210 354 325" stroke="#b7b89d" stroke-width="2" fill="none"/></g><g id="lights"></g><path id="river" d="M0 324H440V430H0Z" fill="#193c35"/><g id="water"></g><g id="rain"></g><g id="snow"></g><text x="21" y="407" fill="#f7f4eb" font-family="monospace" letter-spacing="3">SHANGHAI</text></svg><span aria-live="polite">Sunset · Change weather ↻</span></button></header>
+<div><button id="scene" data-town="sh" type="button" data-mode="0" aria-label="Change Shanghai weather. Sunset"><svg viewBox="0 0 440 430" role="img" aria-label="An illustration of the Shanghai skyline across the river"><rect width="440" height="430" id="sky"/><g id="stars"></g><circle id="orb" cx="290" cy="144" r="81" fill="#ce734d"/>
+<g id="cloud" fill="#e3e9e6"><path d="M-70 86Q-24 59 10 71Q38 27 76 70Q108 66 146 86Z M196 134Q210 116 250 119Q283 82 329 119Q358 114 414 134Z"/></g><g id="blocks"><g id="sh"><g id="city"></g><path fill="#21483f" d="M100 325L121 77L142 325H134L121 236L108 325M119 96V40H123V96M210 325L230 99L266 90L286 325Z" fill-rule="evenodd"/><path fill="#ede7d9" d="M234 109L260 102 262 130H232Z"/><g fill="#21483f"><circle cx="121" cy="218" r="28"/><circle cx="121" cy="125" r="14"/><path d="M294 325Q324 146 313 51Q342 31 355 57Q384 198 358 325Z"/></g><path d="M314 52Q370 181 316 325M355 57Q305 210 354 325" stroke="#b7b89d" stroke-width="2" fill="none"/></g>
+<g id="hk">
+<path fill="#a5ada0" d="M0 198L30 169 52 181 73 165 85 167 117 140 141 146 160 129 185 143 214 118 231 124 268 95 280 98 299 118 328 148 349 144 380 164 401 151 440 182V324H0Z"/>
+<path fill="#849688" d="M0 227L46 186 109 210 164 160 190 169 216 155 256 184 290 138 342 182 384 167 440 212V326H0Z"/>
+<rect x="0" y="191" width="13" height="150" fill="#698781"/><rect x="12" y="244" width="13" height="150" fill="#92a49a"/><rect x="24" y="202" width="13" height="150" fill="#577670"/><rect x="36" y="255" width="13" height="150" fill="#779085"/><rect x="48" y="213" width="13" height="150" fill="#698781"/><rect x="60" y="266" width="13" height="150" fill="#92a49a"/><rect x="72" y="224" width="13" height="150" fill="#577670"/><rect x="84" y="277" width="13" height="150" fill="#779085"/><rect x="96" y="235" width="13" height="150" fill="#698781"/><rect x="108" y="193" width="13" height="150" fill="#92a49a"/><rect x="120" y="246" width="13" height="150" fill="#577670"/><rect x="132" y="204" width="13" height="150" fill="#779085"/><rect x="144" y="257" width="13" height="150" fill="#698781"/><rect x="156" y="215" width="13" height="150" fill="#92a49a"/><rect x="168" y="268" width="13" height="150" fill="#577670"/><rect x="180" y="226" width="13" height="150" fill="#779085"/><rect x="192" y="279" width="13" height="150" fill="#698781"/><rect x="204" y="237" width="13" height="150" fill="#92a49a"/><rect x="216" y="195" width="13" height="150" fill="#577670"/><rect x="228" y="248" width="13" height="150" fill="#779085"/><rect x="240" y="206" width="13" height="150" fill="#698781"/><rect x="252" y="259" width="13" height="150" fill="#92a49a"/><rect x="264" y="217" width="13" height="150" fill="#577670"/><rect x="276" y="270" width="13" height="150" fill="#779085"/><rect x="288" y="228" width="13" height="150" fill="#698781"/><rect x="300" y="281" width="13" height="150" fill="#92a49a"/><rect x="312" y="239" width="13" height="150" fill="#577670"/><rect x="324" y="197" width="13" height="150" fill="#779085"/><rect x="336" y="250" width="13" height="150" fill="#698781"/><rect x="348" y="208" width="13" height="150" fill="#92a49a"/><rect x="360" y="261" width="13" height="150" fill="#577670"/><rect x="372" y="219" width="13" height="150" fill="#779085"/><rect x="384" y="272" width="13" height="150" fill="#698781"/><rect x="396" y="230" width="13" height="150" fill="#92a49a"/><rect x="408" y="283" width="13" height="150" fill="#577670"/><rect x="420" y="241" width="13" height="150" fill="#779085"/><rect x="432" y="199" width="13" height="150" fill="#698781"/>
+<g fill="#20483f">
+<path d="M310 324V89H314V71H318V64H322V57H344V64H348V71H352V89H356V324Z"/>
+<path d="M140 324V148L165 116V177L190 206V324Z"/>
+<path d="M47 324V178L61 149L65 102L69 149L83 178V324Z"/>
+<path d="M235 324V201L254 159L273 201V324Z"/>
+<path d="M389 324V229H397V218H419V324Z"/>
+</g>
+<path stroke="#d2d2b7" stroke-width="1.6" fill="none" d="M140 148L165 177 140 206 190 263 140 320M190 206L140 263 190 320M165 116V324M140 206H190M140 263H190M145 142V98M162 121V82M319 78V323M347 78V323M333 57V323M65 150V324M47 178H83M254 159V324"/>
+<path d="M0 309H98Q136 263 195 304L248 308Q281 272 361 296L437 275L440 324H0Z" fill="#45665f"/>
+<path fill="#efe0bd" d="M182 315Q210 266 303 281Q236 289 221 315Z"/>
+<path fill="#163b37" d="M0 319H440V325H0Z"/></g></g><g id="lights"></g><path id="river" d="M0 324H440V430H0Z" fill="#193c35"/><g id="water"></g><g id="junk" transform="translate(0 0)"><path d="M88 349L152 346L142 355H99Z" fill="#0b2424"/><path d="M116 350V298M136 348V309" stroke="#182e2a" stroke-width="2"/><path d="M114 300Q96 309 97 341H114ZM134 311Q120 318 120 342H134Z" fill="#d3603d"/><path d="M101 318H114M98 330H114M123 326H134M121 334H134" stroke="#8f3925"/></g><g id="rain"></g><g id="snow"></g><text x="21" y="407" fill="#f7f4eb" font-family="monospace" letter-spacing="3">SHANGHAI</text></svg><span aria-live="polite">Sunset · Change weather ↻</span></button><div class="switch" role="group" aria-label="Choose skyline"><button type="button" data-place="sh" aria-pressed="true">Shanghai</button><button type="button" data-place="hk" aria-pressed="false">Hong Kong</button></div></div></header>
 <section id="focus"><small>01 / Recruiting focus</small><h2>Engineering disciplines</h2><main>
 <article><h3>Infrastructure</h3><p>Linux, SRE, networks and databases supporting trading and research teams.</p></article>
 <article><h3>Trading systems</h3><p>C++ execution, market data, Python research platforms and quantitative development.</p></article>
@@ -56,11 +81,21 @@ Explain what the numbers show and what remains uncertain. Ask three questions ab
 <script>
 const get=id=>document.getElementById(id),scene=get('scene'),city=get('city'),water=get('water');
 const modes=['Sunset','Rain','Snow','Clear night'];
+const cities={sh:'Shanghai',hk:'Hong Kong'};
+const choices=document.querySelectorAll('[data-place]');
+choices.forEach(btn=>btn.onclick=()=>{
+ const t=btn.dataset.place;
+ scene.dataset.town=t;
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ scene.querySelector('text').textContent=cities[t].toUpperCase();
+ scene.querySelector('svg').setAttribute('aria-label',cities[t]+' skyline');
+ scene.setAttribute('aria-label','Change '+cities[t]+' weather. '+modes[scene.dataset.mode]);
+});
 scene.onclick=()=>{
  const n=(Number(scene.dataset.mode)+1)%4;
  scene.dataset.mode=n;
  scene.querySelector('span').textContent=modes[n]+' · Change weather ↻';
- scene.setAttribute('aria-label','Change Shanghai weather. '+modes[n]);
+ scene.setAttribute('aria-label','Change '+cities[scene.dataset.town]+' weather. '+modes[n]);
 };
 const add=(id,html)=>get(id).insertAdjacentHTML('beforeend',html);
 for(let j=0;j<105;j++){
